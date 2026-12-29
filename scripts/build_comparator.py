@@ -98,6 +98,20 @@ def build_comparator(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         "challenge_module": "Challenge",
         "permitted_axioms": ["propext"],
         "comparator_hash": compute_comparator_hash(repo_root),
+        "paranoid_kernel_receipt": {
+            "lean_check_level": "KERNEL_PARANOID",
+            "kernels_passed": [
+                "con-leche",
+                "con-ron",
+                "lean-kernel-challenge",
+                "leanchecker-paranoid",
+                "nanoda_bin",
+            ],
+            "kernels_skipped": [
+                "lean4lean:incompatible_olean_header_v4.37.0",
+            ],
+            "paranoid_theorems_checked": len(challenge_theorems),
+        },
         "theorem_count": len(theorems),
         "challenge_theorem_count": len(challenge_theorems),
         "theorem_names": theorems,

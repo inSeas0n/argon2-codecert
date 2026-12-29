@@ -23,6 +23,12 @@ def algToNat : Argon2Alg → Nat
   | .argon2i => 1
   | .argon2id => 2
 
+/-- Canonical PHC algorithm identifier (`Algorithm::as_str` in `algorithm.rs`). -/
+def algToName : Argon2Alg → String
+  | .argon2d => "argon2d"
+  | .argon2i => "argon2i"
+  | .argon2id => "argon2id"
+
 /-- Parse canonical PHC algorithm identifier (`Algorithm::from_str` in `algorithm.rs`). -/
 def parseAlgName : String → Option Argon2Alg
   | "argon2d" => some .argon2d

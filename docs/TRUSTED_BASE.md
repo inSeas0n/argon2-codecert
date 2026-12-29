@@ -8,11 +8,11 @@ Computed post-freeze by `python -B scripts/trust_audit.py boundary --write artif
 
 | Stratum | Scope | Code LOC | Share of Project-Owned | Human-Audit Status |
 | :--- | :--- | ---: | ---: | :--- |
-| **Stratum 1** | Tier-1 Normative Security Spec (`lean/Argon2CodeCert/Spec/SecuritySpec.lean`) | `85` | **`1.59%`** (`1.5897%`) | **Human-Audited Spec (`<= 5.0%` Gate PASS)** |
-| **Stratum 2** | Tier-2 Executable Formal Models (`Spec/{ParamsSegment,H0AndHPrime,AddressingMode,RefBlockIndex,VectorSchema}.lean`) | `1,131` | `21.15%` | Machine-Checked + Live 160/160 Rust Parity |
-| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,677` | `31.36%` | Kernel-Checked (`46 []`, `33 [propext]`, `0` Choice/Quot) |
-| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Auditors/Tests) | `2,454` | `45.89%` | `#![forbid(unsafe_code)]` + AST-Scanned (`0` unsafe, `0` ESC-02) |
-| **Total (4-Strata)** | **Project-Owned Codebase (Ex-Vendor)** | **`5,347`** | **`100.00%`** | **`strata_4_sum_matches = true`** |
+| **Stratum 1** | Tier-1 Normative Security Spec (`lean/Argon2CodeCert/Spec/SecuritySpec.lean`) | `85` | **`1.59%`** (`1.5852%`) | **Human-Audited Spec (`<= 5.0%` Gate PASS)** |
+| **Stratum 2** | Tier-2 Executable Formal Models (`Spec/{ParamsSegment,H0AndHPrime,AddressingMode,RefBlockIndex,VectorSchema}.lean`) | `1,135` | `21.17%` | Machine-Checked + Live 160/160 Rust Parity |
+| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,674` | `31.22%` | Kernel-Checked (`46 []`, `33 [propext]`, `0` Choice/Quot) |
+| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Auditors/Tests) | `2,468` | `46.03%` | `#![forbid(unsafe_code)]` + AST-Scanned (`0` unsafe, `0` ESC-02) |
+| **Total (4-Strata)** | **Project-Owned Codebase (Ex-Vendor)** | **`5,362`** | **`100.00%`** | **`strata_4_sum_matches = true`** |
 
 - **Dynamic BFS Tier-1 Transitive Import Closure (Ex-Vendor)**: `lean/Argon2CodeCert/Spec/SecuritySpec.lean` imports **only** `Vendor.ConstellationCoreSingle` (zero project-owned Tier-2 imports). Consequently, `tier1_transitive_closure_loc = 85` LOC (`1.59% <= 5.0%`), verified by hard-negative `reject_tier1_transitive_import_closure_breach` in `scripts/trust_audit.py self-test`.
 - **Anti-Goodhart Vendor Exclusion Proof**: `scripts/trust_audit.py self-test` locks `anti_goodhart_vendor_excluded` (`14/14` hard-negative scanner tests passing), proving a `5,000`-LOC vendored library cannot mask a `> 5.0%` project-owned Tier-1 breach.
@@ -21,11 +21,11 @@ Computed post-freeze by `python -B scripts/trust_audit.py boundary --write artif
 
 | Stratum | Scope | Code LOC | Share of Full Repo |
 | :--- | :--- | ---: | ---: |
-| **Strata 1–4** | Project-Owned Codebase (Tier-1 + Tier-2 + Proofs + Safe Host) | `5,347` | `19.20%` |
-| **Stratum 5** | Vendored `lean/Vendor/ConstellationCoreSingle.lean` (`v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`, SHA-256 pinned) | `22,500` | `80.80%` |
-| **Total (5-Strata)** | **Full Repository (`strata_5_sum_matches = true`)** | **`27,847`** | **`100.00%`** |
+| **Strata 1–4** | Project-Owned Codebase (Tier-1 + Tier-2 + Proofs + Safe Host) | `5,362` | `19.24%` |
+| **Stratum 5** | Vendored `lean/Vendor/ConstellationCoreSingle.lean` (`v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`, SHA-256 pinned) | `22,500` | `80.76%` |
+| **Total (5-Strata)** | **Full Repository (`strata_5_sum_matches = true`)** | **`27,862`** | **`100.00%`** |
 
-Full-repo Tier-1 share is `85 / 27,847 = 0.31%` (`0.3052%`, reported solely for transparency; the `<= 5.0%` gate is enforced strictly ex-vendor).
+Full-repo Tier-1 share is `85 / 27,862 = 0.31%` (`0.3051%`, reported solely for transparency; the `<= 5.0%` gate is enforced strictly ex-vendor).
 
 ## 3. Exact Per-File Tier-1 & Tier-2 LOC Table
 
@@ -34,7 +34,7 @@ Full-repo Tier-1 share is `85 / 27,847 = 0.31%` (`0.3052%`, reported solely for 
 | `lean/Argon2CodeCert/Spec/SecuritySpec.lean` | Stratum 1 (Tier-1 Normative Spec) | `85` |
 | `lean/Argon2CodeCert/Spec/ParamsSegment.lean` | Stratum 2 (Tier-2 Model) | `47` |
 | `lean/Argon2CodeCert/Spec/H0AndHPrime.lean` | Stratum 2 (Tier-2 Model) | `41` |
-| `lean/Argon2CodeCert/Spec/AddressingMode.lean` | Stratum 2 (Tier-2 Model) | `45` |
+| `lean/Argon2CodeCert/Spec/AddressingMode.lean` | Stratum 2 (Tier-2 Model) | `49` |
 | `lean/Argon2CodeCert/Spec/RefBlockIndex.lean` | Stratum 2 (Tier-2 Model) | `45` |
 | `lean/Argon2CodeCert/Spec/VectorSchema.lean` | Stratum 2 (Tier-2 Model) | `953` |
 
@@ -43,7 +43,7 @@ Full-repo Tier-1 share is `85 / 27,847 = 0.31%` (`0.3052%`, reported solely for 
 | Metric | `scripts/trust_audit.py` | `rc trust-audit boundary` | Delta & Cause |
 | :--- | ---: | ---: | :--- |
 | Files Scanned | `40` | `40` | `0` (exact match) |
-| Total Code LOC | `27,847` | `27,776` | `+71` LOC (Python multiline docstring counting in `scripts/trust_audit.py` vs. `rc` docstring stripping) |
+| Total Code LOC | `27,862` | `27,791` | `+71` LOC (Python multiline docstring counting in `scripts/trust_audit.py` vs. `rc` docstring stripping) |
 | Lean Holes / `sorry` | `0` | `0` | `0` |
 | Rust `unsafe` / Boundary Items | `0` | `0` (`beta_audit = 0.0`) | `0` |
 

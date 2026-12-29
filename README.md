@@ -30,20 +30,20 @@
 
 ## Anti-Goodhart Dual-TCB Breakdown
 
-### 4-Strata Project-Owned TCB (Ex-Vendor = `5,347` LOC = `100.00%`)
+### 4-Strata Project-Owned TCB (Ex-Vendor = `5,362` LOC = `100.00%`)
 
 | Stratum | Scope | Code LOC | Share |
 | :--- | :--- | ---: | ---: |
 | **Stratum 1** | Tier-1 Normative Spec (`lean/Argon2CodeCert/Spec/SecuritySpec.lean`) | `85` | **`1.59%`** |
-| **Stratum 2** | Tier-2 Executable Models (`Spec/{ParamsSegment,H0AndHPrime,AddressingMode,RefBlockIndex,VectorSchema}.lean`) | `1,131` | `21.15%` |
-| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,677` | `31.36%` |
-| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Verifiers/Tests) | `2,454` | `45.89%` |
+| **Stratum 2** | Tier-2 Executable Models (`Spec/{ParamsSegment,H0AndHPrime,AddressingMode,RefBlockIndex,VectorSchema}.lean`) | `1,135` | `21.17%` |
+| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,674` | `31.22%` |
+| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Verifiers/Tests) | `2,468` | `46.03%` |
 
-### 5-Strata Full-Repository Breakdown (`27,847` LOC = `100.00%`)
+### 5-Strata Full-Repository Breakdown (`27,862` LOC = `100.00%`)
 
-- **Strata 1–4 (Project-Owned)**: `5,347` LOC (`19.20%`)
-- **Stratum 5 (Vendored `ConstellationCoreSingle.lean` `v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`)**: `22,500` LOC (`80.80%`)
-- Full-repo Tier-1 share: `85 / 27,847 = 0.31%` (non-binding; `<= 5.0%` gate is enforced strictly ex-vendor).
+- **Strata 1–4 (Project-Owned)**: `5,362` LOC (`19.24%`)
+- **Stratum 5 (Vendored `ConstellationCoreSingle.lean` `v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`)**: `22,500` LOC (`80.76%`)
+- Full-repo Tier-1 share: `85 / 27,862 = 0.31%` (non-binding; `<= 5.0%` gate is enforced strictly ex-vendor).
 
 ## Headline Proved Theorems
 

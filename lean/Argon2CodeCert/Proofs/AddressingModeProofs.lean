@@ -94,10 +94,7 @@ theorem version_pass0_always_overwrites (ver : Nat) :
   exact Nat.lt_irrefl 0 h.2
 
 theorem parseAlgName_roundtrip (a : Argon2Alg) :
-    match a with
-    | .argon2d => parseAlgName "argon2d" = some .argon2d
-    | .argon2i => parseAlgName "argon2i" = some .argon2i
-    | .argon2id => parseAlgName "argon2id" = some .argon2id := by
+    parseAlgName (algToName a) = some a := by
   cases a <;> rfl
 
 theorem parseVerCode_roundtrip (v : Argon2Ver) :

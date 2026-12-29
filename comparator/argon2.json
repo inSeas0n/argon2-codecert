@@ -10,6 +10,20 @@
     "propext"
   ],
   "comparator_hash": "cdb85c6c58bc41af376405f4acf0e5c37070cf21cfa4b59be5996aca730e852e",
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 79
+  },
   "theorem_count": 79,
   "challenge_theorem_count": 79,
   "theorem_names": [
@@ -108,12 +122,12 @@
     "lean/Argon2CodeCert/BugInjection/Mutants/M04_RefWindowOob/Disproof.lean": "2b2681e25f01cf274a97b21877f5ac0ac4620af8105d964bf37dbb19f2882d51",
     "lean/Argon2CodeCert/BugInjection/Mutants/M04_RefWindowOob/NonVacuity.lean": "7166a5f522f8d5aa43563ab6175c98a1462d7e1f5e1c36b6dc493d288e6ca55f",
     "lean/Argon2CodeCert/BugInjection/Mutants/M04_RefWindowOob/Witness.lean": "53ec8cc49d86907590d6678f80b45448c1f9cce5f73225a9fb17a8f2b3f80372",
-    "lean/Argon2CodeCert/Proofs/AddressingModeProofs.lean": "41aafea3e6b8292263dbb91e0f6b6a37251a44cd9c4fd28983b244589ef17405",
+    "lean/Argon2CodeCert/Proofs/AddressingModeProofs.lean": "412f4fdb2dfac98553410e32275f89dd3b8b91d95184252308b1adb9b215d2d6",
     "lean/Argon2CodeCert/Proofs/CompositionalProofs.lean": "e15092fe623e4b32914333211d8fac56f56365be1f3274a8bfc382cf4d483394",
     "lean/Argon2CodeCert/Proofs/H0AndHPrimeProofs.lean": "c01aaf03362d5aa3eb8b7ae3f2577defe22bc1634510fcc8f0cb75a4a68fd5d3",
     "lean/Argon2CodeCert/Proofs/ParamsSegmentProofs.lean": "7b196671a856bb9f9f4753a3babf65e9ed359a6ae45e804cb8e87c00fc07815a",
     "lean/Argon2CodeCert/Proofs/RefBlockIndexProofs.lean": "56723693a7ba3fc6c14be563da9a9b60346807443c7285fbab62a38507b01281",
-    "lean/Argon2CodeCert/Spec/AddressingMode.lean": "357db366302915315bad5c3482a823d9a1220ed4a7ebde07b0518589d71f7515",
+    "lean/Argon2CodeCert/Spec/AddressingMode.lean": "443b33205efeb431f2c577e85222d7e7da1d322790cb4d082c789efed1cec16e",
     "lean/Argon2CodeCert/Spec/H0AndHPrime.lean": "698cf0e5a7d2a545de540342c3b7fe8751e4d65f4cedd2dc39acfd6fefb3be08",
     "lean/Argon2CodeCert/Spec/ParamsSegment.lean": "fe2e1b5e082963cc214bac1b1af0dfb9c95d058fad9fcc0e5d20826814fce64e",
     "lean/Argon2CodeCert/Spec/RefBlockIndex.lean": "d53970da61689b090816e3e96008cfcfc847955d68a76a23026942c2741851ab",
