@@ -34,6 +34,6 @@
 
     <rect x="671" y="0" width="201" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="685" y="26" font-weight="700" fill="#047857">1.59% Tier-1 TCB</text>
-    <text x="685" y="48" fill="#475569">85 / 5,347 LOC · 0 unpatched</text>
+    <text x="685" y="48" fill="#475569">85 / 5,362 LOC · 0 unpatched</text>
   </g>
 </svg>

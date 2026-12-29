@@ -4,6 +4,7 @@
   "paranoid": true,
   "palomar_ready": true,
   "kernel67": true,
+  "check_git_hygiene": true,
   "check_ux": true,
   "kernels_passed": [
     "con-leche",
@@ -31,7 +32,8 @@
       "sha256_policy": "full",
       "sha256_verified": true,
       "sha256_count": 93,
-      "sha256_written": true,
+      "git_hygiene_checked": true,
+      "git_hygiene_clean": true,
       "ux_checked": true,
       "ux_clean": true,
       "readme_bytes": 6592,

@@ -1,0 +1,299 @@
+[
+  {
+    "ref_id": "ref-1",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+        "found": "Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "A.",
+            "Biryukov",
+            "person"
+          ],
+          [
+            "D.",
+            "Dinu",
+            "person"
+          ],
+          [
+            "D.",
+            "Khovratovich",
+            "person"
+          ],
+          [
+            "S.",
+            "Josefsson",
+            "person"
+          ]
+        ],
+        "found": [
+          "Alex Biryukov",
+          "Dumitru-Daniel Dinu",
+          "Dmitry Khovratovich",
+          "Simon Josefsson"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2021",
+        "found": "2021"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": "IETF RFC 9106",
+        "found": null
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.17487/rfc9106"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W3198445466",
+    "crossref_doi": "10.17487/rfc9106",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W3198445466"
+    ]
+  },
+  {
+    "ref_id": "ref-2",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Argon2: New Generation of Memory-Hard Functions for Password Hashing and Other Applications",
+        "found": "Argon2: New Generation of Memory-Hard Functions for Password Hashing and Other Applications"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "A.",
+            "Biryukov",
+            "person"
+          ],
+          [
+            "D.",
+            "Dinu",
+            "person"
+          ],
+          [
+            "D.",
+            "Khovratovich",
+            "person"
+          ]
+        ],
+        "found": [
+          "Alex Biryukov",
+          "Daniel Dinu",
+          "Dmitry Khovratovich"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2016",
+        "found": "2016"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Proceedings of the 2016 IEEE European Symposium on Security and Privacy (EuroS&P)",
+        "found": "IEEE European Symposium on Security and Privacy"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "292-302",
+        "found": "292-302"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1109/eurosp.2016.31",
+        "found": "10.1109/eurosp.2016.31"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2354711464",
+    "crossref_doi": "10.1109/eurosp.2016.31",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2354711464"
+    ]
+  },
+  {
+    "ref_id": "ref-3",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)",
+        "found": "The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "M.-J.",
+            "Saarinen",
+            "person"
+          ],
+          [
+            "J.-P.",
+            "Aumasson",
+            "person"
+          ]
+        ],
+        "found": [
+          "M-J. Saarinen",
+          "J.-P. Aumasson"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2015",
+        "found": "2015"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": "IETF RFC 7693",
+        "found": null
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2243425628",
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2243425628"
+    ]
+  },
+  {
+    "ref_id": "ref-4",
+    "status": "CORRECT",
+    "matched_source": "web_search",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "RustCrypto password-hashes (argon2 crate v0.6.0)",
+        "found": "RustCrypto/password-hashes (argon2 crate v0.6.0)"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "",
+            "RustCrypto Developers",
+            "organization"
+          ]
+        ],
+        "found": [
+          "RustCrypto Developers"
+        ]
+      },
+      "year": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": null,
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://github.com/RustCrypto/password-hashes",
+      "https://crates.io/crates/argon2"
+    ]
+  },
+  {
+    "ref_id": "ref-5",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability",
+        "found": "Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "P.",
+            "Hayden",
+            "person"
+          ]
+        ],
+        "found": [
+          "Patrick M. Hayden"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "arXiv:2611.21749",
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2611.21749"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7236226713",
+    "crossref_doi": "10.48550/arxiv.2611.21749",
+    "arxiv_id": "2611.21749",
+    "source_urls": [
+      "https://openalex.org/W7236226713"
+    ]
+  }
+]

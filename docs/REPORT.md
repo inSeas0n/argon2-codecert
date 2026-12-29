@@ -25,7 +25,7 @@ To satisfy Palomar Kernel #6 strict specification stratification, 100% of defini
 ### 2.1 Four Normative Tier-1 Security Contracts (`Spec/SecuritySpec.lean`)
 
 1. **`Rfc9106ParamsSegmentSpec` (`W92I-01`, RFC 9106 §3.1)**:
-   - Rejects `m < 8 * p`, `t < 1`, `p < 1`, `p > 2^24 - 1`, `tag < 4`, and out-of-range `u32` bounds; constructively accepts every valid parameter tuple (bidirectional liveness).
+   - Rejects `m < 8 * p`, `t < 1`, `p < 1`, `p > 2^24 - 1`, and `tag < 4` in Tier-1 `SecuritySpec.lean`, while Tier-2 `validateParamsErr` also enforces `u32` upper bounds (`m, t, tag <= 2^32 - 1`); constructively accepts every valid parameter tuple (bidirectional liveness). See `docs/TRUSTED_BASE.md` §6 for explicit modeling boundaries.
    - Proves exact segment/lane/memory alignment: `segmentLength m p = m / (4 * p) >= 2`, `laneLength m p = 4 * segmentLength m p >= 8`, and `blockCount m p = p * laneLength m p <= m`.
    - Proved in `Argon2CodeCert.Proofs.rfc9106_params_segment_spec_sound`, `Argon2CodeCert.Proofs.params_rejects_m_lt_8p`, `Argon2CodeCert.Proofs.params_rejects_zero_t`, `Argon2CodeCert.Proofs.segmentLength_ge_two`, `Argon2CodeCert.Proofs.blockCount_le_m`.
 2. **`H0AndHPrimeBindingSpec` (`W92I-02`, RFC 9106 §3.2–§3.3)**:
@@ -41,7 +41,7 @@ To satisfy Palomar Kernel #6 strict specification stratification, 100% of defini
 
 - `Argon2CodeCert.Proofs.argon2_end_to_end_security_sound` binds all four Tier-1 contracts plus Pass-0 `TransSys` reachability into `Argon2EndToEndSafe`.
 - `Argon2CodeCert.Proofs.argon2_nonvacuity_full_spec_inhabited` constructively inhabits `Argon2EndToEndSafe`, ruling out vacuous satisfaction (ESC-05).
-- `Argon2CodeCert.Proofs.golden_corpus_balanced_160` proves `allGoldenVectors.length = 160`, `80` accept, `80` reject, and `allLeanAgree = true` with zero axioms (`[]`).
+- `Argon2CodeCert.Proofs.golden_corpus_balanced_160` proves `allGoldenVectors.length = 160`, `80` accept, `80` reject, and `allLeanAgree = true` within `[propext]` (with all five per-category `*_counts` lemmas proved zero-axiom `[]`).
 
 ## 3. BugInjection Mutant Disproofs & Isolated `TemporaryDirectory()` Reintroduction
 
@@ -68,4 +68,4 @@ Notable runtime evidence observed during isolated `TemporaryDirectory()` runs:
 2. A. Biryukov, D. Dinu, and D. Khovratovich, "Argon2: New Generation of Memory-Hard Functions for Password Hashing and Other Applications," in *Proceedings of the 2016 IEEE European Symposium on Security and Privacy (EuroS&P)*, Saarbrücken, Germany, March 2016, pp. 292–302. https://doi.org/10.1109/EuroSP.2016.31
 3. M.-J. Saarinen and J.-P. Aumasson, *The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)*, IETF RFC 7693, November 2015. https://datatracker.ietf.org/doc/html/rfc7693
 4. RustCrypto Developers, *RustCrypto `password-hashes` (`argon2` crate v0.6.0)*, commit `b26f94fc39afe15839caef7d5dd1a505f2d10a4a`. https://github.com/RustCrypto/password-hashes
-5. P. Hayden et al., *Passive Quantum Memory and the Palomar Formalization Convention*, arXiv:2611.21749, 2026. https://arxiv.org/abs/2611.21749
+5. P. Hayden, *Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability*, arXiv:2611.21749, 2026. https://arxiv.org/abs/2611.21749 (accompanying Palomar Lean 4 repository: https://github.com/pmhayden/passive-quantum-memory)
