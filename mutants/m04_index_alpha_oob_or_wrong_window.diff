@@ -1,0 +1,12 @@
+diff --git a/argon2/src/lib.rs b/argon2/src/lib.rs
+index 88b51c8..10812c1 100644
+--- a/argon2/src/lib.rs
++++ b/argon2/src/lib.rs
+@@ -489,7 +489,6 @@ impl<'key> Argon2<'key> {
+                     let mut map = rand & 0xFFFFFFFF;
+                     map = (map * map) >> 32;
+                     let relative_position = reference_area_size
+-                        - 1
+                         - ((reference_area_size as u64 * map) >> 32) as usize;
+ 
+                     // 1.2.5 Computing starting position

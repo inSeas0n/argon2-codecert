@@ -1,0 +1,63 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "argon2-codecert",
+  "total_cases": 4,
+  "passed_cases": 4,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "M01",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M01_PARAMS_FLOOR_BYPASSED"
+      ],
+      "missing_tokens": []
+    },
+    {
+      "case_id": "M02",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M02_ARGON2ID_PASS0_SIDECHANNEL_EXPOSED"
+      ],
+      "missing_tokens": []
+    },
+    {
+      "case_id": "M03",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M03_H0_DOMAIN_COLLISION"
+      ],
+      "missing_tokens": []
+    },
+    {
+      "case_id": "M04",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M04_REF_WINDOW_MAPPING_VIOLATED"
+      ],
+      "missing_tokens": []
+    }
+  ],
+  "gpu_vram_mib": 0,
+  "read_only": true
+}

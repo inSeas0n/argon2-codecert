@@ -1,0 +1,14 @@
+diff --git a/argon2/src/lib.rs b/argon2/src/lib.rs
+index 88b51c8..daecbaf 100644
+--- a/argon2/src/lib.rs
++++ b/argon2/src/lib.rs
+@@ -597,9 +597,7 @@ impl<'key> Argon2<'key> {
+         digest.update(self.params.t_cost().to_le_bytes());
+         digest.update(self.version.to_le_bytes());
+         digest.update(self.algorithm.to_le_bytes());
+-        digest.update((pwd.len() as u32).to_le_bytes());
+         digest.update(pwd);
+-        digest.update((salt.len() as u32).to_le_bytes());
+         digest.update(salt);
+ 
+         if let Some(secret) = &self.secret {

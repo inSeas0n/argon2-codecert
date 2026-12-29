@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "passed": true,
+  "schema_version": "rc.trust_audit.reuse_audit.v1",
+  "zero_write_ro": true,
+  "gpu_vram_mib": 0,
+  "repo": "argon2-codecert",
+  "pin_status": "PIN_VERIFIED",
+  "pin_version": "3.0.0",
+  "pin_sha256": "0913be806d54483676e3aad9579486d5737421653eecd404dbee34c8b7ff178e",
+  "actual_vendor_sha256": "0913be806d54483676e3aad9579486d5737421653eecd404dbee34c8b7ff178e",
+  "vendored_rel": "lean/Vendor/ConstellationCoreSingle.lean",
+  "latest_core_version": "2.3.0",
+  "matches_latest_core": true,
+  "project_lean_files": 15,
+  "project_decls_scanned": 164,
+  "vendor_imports_count": 3,
+  "total_canon_refs": 9,
+  "pillars_used": {
+    "ConstellationCore.CryptoPrim": 5,
+    "ConstellationCore.Protocol": 3,
+    "ConstellationCore.WireJson": 1
+  },
+  "duplicate_candidate_count": 0,
+  "duplicate_candidates": [],
+  "error_count": 0,
+  "findings": []
+}

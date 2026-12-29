@@ -1,0 +1,81 @@
+{
+  "schema_version": "wave92i-z3-prelock-slice-v1",
+  "wave": "92I",
+  "track": "Argon2CodeCert",
+  "z3_version": "5.4.1",
+  "parent_receipt_sha256": "7a3066104aefd19c9bb6d1992e12728324db6c1198f277f049d27d7eac2bf099",
+  "total_laws": 4,
+  "laws_proved_unsat": 4,
+  "guard_ablations_sat": 4,
+  "zero_ast_implies": true,
+  "ollama_size_vram": 0,
+  "all_passed": true,
+  "laws": [
+    {
+      "law_id": "W92I-01",
+      "track": "Argon2CodeCert",
+      "theory": "QF_NIA",
+      "title": "RFC 9106 parameter floors (m >= 8p, t >= 1, p >= 1, tag >= 4) and q = 4 * segment_len alignment",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "p": "1",
+        "m": "0",
+        "seg_len": "0"
+      },
+      "passed": true
+    },
+    {
+      "law_id": "W92I-02",
+      "track": "Argon2CodeCert",
+      "theory": "QF_LIA",
+      "title": "H_0 length-prefixed domain binding injectivity and H' exact <= 64 B vs > 64 B output length",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "len_p1": "2",
+        "len_s1": "10",
+        "len_p2": "3",
+        "len_s2": "9"
+      },
+      "passed": true
+    },
+    {
+      "law_id": "W92I-03",
+      "track": "Argon2CodeCert",
+      "theory": "QF_LIA",
+      "title": "Argon2id Pass-0 (pass == 0 && slice < 2) data-independent side-channel addressing split",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "pass_idx": "0",
+        "slice_idx": "0"
+      },
+      "passed": true
+    },
+    {
+      "law_id": "W92I-04",
+      "track": "Argon2CodeCert",
+      "theory": "QF_NIA",
+      "title": "Quadratic (J_1, J_2) reference-block mapping stays in [0, |W|) with zero self-overwrite",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "q": "8",
+        "w_size": "4",
+        "buggy_z": "4",
+        "buggy_ref": "4",
+        "cur_idx": "4"
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[project]
+name = "argon2-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 formal verification, live Rust parity, and bug-injection suite for RustCrypto argon2 (RFC 9106)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = ["third_party", ".lake", "rust_harness", "out"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

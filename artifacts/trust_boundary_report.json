@@ -1,0 +1,359 @@
+{
+  "schema_version": "dual-tcb-audit-v2",
+  "anti_goodhart_vendor_excluded": true,
+  "files_scanned": 40,
+  "tier1_spec_loc": 85,
+  "tier1_transitive_closure_files": [
+    "lean/Argon2CodeCert/Spec/SecuritySpec.lean"
+  ],
+  "tier1_transitive_closure_loc": 85,
+  "tier2_model_loc": 1131,
+  "disjoint_proof_lean_loc": 1677,
+  "safe_host_loc": 2454,
+  "project_owned_loc": 5347,
+  "vendored_canon_loc": 22500,
+  "full_repo_loc": 27847,
+  "tier1_ratio_ex_vendor_pct": 1.5897,
+  "tier1_closure_ratio_ex_vendor_pct": 1.5897,
+  "tier1_ratio_full_repo_pct": 0.3052,
+  "strata_4_sum_matches": true,
+  "strata_5_sum_matches": true,
+  "lean_holes_total": 0,
+  "lean_axioms_total": 0,
+  "rust_unsafe_total": 0,
+  "rust_missing_forbid_unsafe": [],
+  "python_ast_violations": {},
+  "ok": true,
+  "per_file": {
+    "lean/Argon2CodeCert/BugInjection/All.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 67,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M01_ParamsFloorBypass/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 19,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M01_ParamsFloorBypass/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 25,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M01_ParamsFloorBypass/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 22,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M02_Argon2idPass0Bypass/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 18,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M02_Argon2idPass0Bypass/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 22,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M02_Argon2idPass0Bypass/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 13,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M03_H0LenPrefixDrop/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 19,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M03_H0LenPrefixDrop/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 19,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M03_H0LenPrefixDrop/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 13,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M04_RefWindowOob/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 22,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M04_RefWindowOob/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 20,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/BugInjection/Mutants/M04_RefWindowOob/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 24,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Proofs/AddressingModeProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 91,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Proofs/CompositionalProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 97,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Proofs/H0AndHPrimeProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 144,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Proofs/ParamsSegmentProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 153,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Proofs/RefBlockIndexProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 417,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Spec/AddressingMode.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 45,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Spec/H0AndHPrime.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 41,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Spec/ParamsSegment.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 47,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Spec/RefBlockIndex.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 45,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Spec/SecuritySpec.lean": {
+      "stratum": "stratum1_tier1_spec",
+      "loc": 85,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert/Spec/VectorSchema.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 953,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Argon2CodeCert.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 13,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Challenge.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 238,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/EmitGoldenVectors.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 62,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Vendor/ConstellationCoreSingle.lean": {
+      "stratum": "stratum5_vendored_canon",
+      "loc": 22500,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/VerifyAxioms.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 159,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "rust_harness/src/lib.rs": {
+      "stratum": "stratum4_safe_host",
+      "loc": 38,
+      "unsafe_count": 0,
+      "forbid_unsafe_code": true,
+      "ok": true
+    },
+    "rust_harness/tests/bug_injection_witnesses.rs": {
+      "stratum": "stratum4_safe_host",
+      "loc": 100,
+      "unsafe_count": 0,
+      "forbid_unsafe_code": true,
+      "ok": true
+    },
+    "rust_harness/tests/golden_vectors_parity.rs": {
+      "stratum": "stratum4_safe_host",
+      "loc": 365,
+      "unsafe_count": 0,
+      "forbid_unsafe_code": true,
+      "ok": true
+    },
+    "scripts/audit_live_argon2.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 130,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/build_comparator.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 108,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/pin_upstream.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 164,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/run_cve_reintro.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 220,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/trust_audit.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 649,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/verify_all.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 335,
+      "violations": [],
+      "ok": true
+    },
+    "tests/test_argon2.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 231,
+      "violations": [],
+      "ok": true
+    },
+    "tests/test_diffo_golden_parity.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 114,
+      "violations": [],
+      "ok": true
+    }
+  }
+}

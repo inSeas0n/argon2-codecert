@@ -1,0 +1,20 @@
+name = "argon2_codecert"
+defaultTargets = ["Argon2CodeCert", "emit_golden_vectors"]
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "Vendor"
+globs = ["Vendor.+"]
+
+[[lean_lib]]
+name = "Argon2CodeCert"
+globs = [
+  "Argon2CodeCert",
+  "Argon2CodeCert.Spec.+",
+  "Argon2CodeCert.Proofs.+",
+  "Argon2CodeCert.BugInjection.+",
+]
+
+[[lean_exe]]
+name = "emit_golden_vectors"
+root = "EmitGoldenVectors"

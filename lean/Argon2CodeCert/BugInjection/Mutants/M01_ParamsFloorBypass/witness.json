@@ -1,0 +1,14 @@
+{
+  "schema_version": "bug-witness-v1",
+  "bug_id": "M01",
+  "kind": "Mutants",
+  "slug": "M01_ParamsFloorBypass",
+  "title": "RFC 9106 Parameter Floor Bypass (m < 8*p or t == 0)",
+  "upstream_file": "argon2/src/params.rs",
+  "expected_witness_token": "WITNESS_M01_PARAMS_FLOOR_BYPASSED",
+  "rust_test": "witness_m01_params_floor_bypass",
+  "patch_file": "mutants/m01_params_allow_m_lt_8p_or_zero_t.diff",
+  "patch_sha256": "1ff38abd4b26e7ad4378a6ef562561c1be187494f44a319929de51d269da5986",
+  "lean_disproof_theorem": "Argon2CodeCert.BugInjection.M01_ParamsFloorBypass.disproof_buggy_violates_spec",
+  "lean_nonvacuity_theorem": "Argon2CodeCert.BugInjection.M01_ParamsFloorBypass.nonvacuity_clean_ne_buggy"
+}

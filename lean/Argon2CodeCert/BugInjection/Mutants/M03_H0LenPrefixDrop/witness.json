@@ -1,0 +1,14 @@
+{
+  "schema_version": "bug-witness-v1",
+  "bug_id": "M03",
+  "kind": "Mutants",
+  "slug": "M03_H0LenPrefixDrop",
+  "title": "H_0 Length-Prefix Drop Domain Collision Mutant",
+  "upstream_file": "argon2/src/lib.rs",
+  "expected_witness_token": "WITNESS_M03_H0_DOMAIN_COLLISION",
+  "rust_test": "witness_m03_h0_len_prefix_collision",
+  "patch_file": "mutants/m03_h0_drop_salt_len_prefix.diff",
+  "patch_sha256": "cb70d6008ae6ce39e4090c4a49b92bd0dc841542944baf55271a8769f95088ec",
+  "lean_disproof_theorem": "Argon2CodeCert.BugInjection.M03_H0LenPrefixDrop.disproof_buggy_violates_spec",
+  "lean_nonvacuity_theorem": "Argon2CodeCert.BugInjection.M03_H0LenPrefixDrop.nonvacuity_clean_ne_buggy"
+}

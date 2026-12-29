@@ -1,0 +1,14 @@
+{
+  "schema_version": "bug-witness-v1",
+  "bug_id": "M02",
+  "kind": "Mutants",
+  "slug": "M02_Argon2idPass0Bypass",
+  "title": "Argon2id Pass-0 Data-Independent Addressing Side-Channel Bypass",
+  "upstream_file": "argon2/src/lib.rs",
+  "expected_witness_token": "WITNESS_M02_ARGON2ID_PASS0_SIDECHANNEL_EXPOSED",
+  "rust_test": "witness_m02_argon2id_pass0_data_independent",
+  "patch_file": "mutants/m02_argon2id_skip_pass0_data_independent.diff",
+  "patch_sha256": "7c651a513ee51f29211ecf9344a176c2ab904c91152bd999b9463469393cfa2f",
+  "lean_disproof_theorem": "Argon2CodeCert.BugInjection.M02_Argon2idPass0Bypass.disproof_buggy_violates_spec",
+  "lean_nonvacuity_theorem": "Argon2CodeCert.BugInjection.M02_Argon2idPass0Bypass.nonvacuity_clean_ne_buggy"
+}

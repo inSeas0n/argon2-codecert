@@ -1,0 +1,20 @@
+diff --git a/argon2/src/params.rs b/argon2/src/params.rs
+index 3e81519..d7c83d2 100644
+--- a/argon2/src/params.rs
++++ b/argon2/src/params.rs
+@@ -142,14 +142,10 @@ impl Params {
+ 
+         // Note: we don't need to check `MAX_M_COST`, since it's `u32::MAX`
+ 
+-        if m_cost < p_cost * 8 {
++        if m_cost < p_cost * 4 {
+             return Err(Error::MemoryTooLittle);
+         }
+ 
+-        if t_cost < Params::MIN_T_COST {
+-            return Err(Error::TimeTooSmall);
+-        }
+-
+         if let Some(len) = output_len {
+             if len < Params::MIN_OUTPUT_LEN {
+                 return Err(Error::OutputTooShort);

@@ -1,0 +1,61 @@
+{
+  "schema_version": "argon2-live-audit-v1",
+  "project": "RustCrypto/password-hashes",
+  "crate": "argon2",
+  "total_checks": 8,
+  "passed_checks": 8,
+  "unpatched_count": 0,
+  "auto_embargo_latched": false,
+  "all_enforced_guards_intact": true,
+  "ok": true,
+  "checks": [
+    {
+      "id": "S01_PARAMS_M_GE_8P",
+      "file": "argon2/src/params.rs",
+      "description": "RFC 9106 m_cost >= 8 * p_cost guard in Params::new",
+      "passed": true
+    },
+    {
+      "id": "S02_PARAMS_T_GE_1",
+      "file": "argon2/src/params.rs",
+      "description": "RFC 9106 t_cost >= 1 guard in Params::new",
+      "passed": true
+    },
+    {
+      "id": "S03_PARAMS_P_BOUNDS",
+      "file": "argon2/src/params.rs",
+      "description": "RFC 9106 1 <= p_cost <= 0xFFFFFF guard in Params::new",
+      "passed": true
+    },
+    {
+      "id": "S04_ARGON2ID_PASS0_SPLIT",
+      "file": "argon2/src/lib.rs",
+      "description": "RFC 9106 Argon2id Pass-0 (slice < 2) data-independent addressing split",
+      "passed": true
+    },
+    {
+      "id": "S05_H0_LEN_PREFIXES",
+      "file": "argon2/src/lib.rs",
+      "description": "RFC 9106 \u00a73.2 H_0 LE32 length-prefixed password and salt framing",
+      "passed": true
+    },
+    {
+      "id": "S06_HPRIME_SHORT_VS_LONG",
+      "file": "argon2/src/blake2b_long.rs",
+      "description": "RFC 9106 \u00a73.3 H' <= 64 B vs > 64 B variable-length BLAKE2b chain",
+      "passed": true
+    },
+    {
+      "id": "S07_QUADRATIC_REF_MAPPING",
+      "file": "argon2/src/lib.rs",
+      "description": "RFC 9106 \u00a73.4.2 quadratic reference-block mapping inside [0, |W|)",
+      "passed": true
+    },
+    {
+      "id": "S08_SEGMENT_VIEW_ISOLATION",
+      "file": "argon2/src/memory.rs",
+      "description": "RFC 9106 \u00a73.4 runtime bounds and concurrent-slice isolation assertion",
+      "passed": true
+    }
+  ]
+}

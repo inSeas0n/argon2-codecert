@@ -1,0 +1,9 @@
+/third_party/
+/lean/.lake/
+/rust_harness/target/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+out/
+*.pyc

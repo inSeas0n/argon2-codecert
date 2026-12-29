@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "Argon2CodeCert"
+  description: "Pure-Init Lean 4.37.0 formal verification, live #![forbid(unsafe_code)] Rust differential parity (160/160), and 4/4 isolated TemporaryDirectory mutant reintroduction suite for RustCrypto argon2 (v0.6.0, b26f94fc, RFC 9106)."
+  repository: "https://github.com/inSeas0n/argon2-codecert"
+  license: "MIT"
+  lean_version: "4.37.0"
+  mathlib: false
+  comparator: "comparator.json"
+
+classification:
+  domain: "security"
+  subdomain: "cryptographic-kdf-verification"
+  target_project: "RustCrypto/password-hashes"
+  target_crate: "argon2"
+  target_version: "0.6.0"
+  target_commit: "b26f94fc39afe15839caef7d5dd1a505f2d10a4a"
+  target_license: "MIT OR Apache-2.0"
+
+sources:
+  - title: "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications"
+    authors: ["Alex Biryukov", "Daniel Dinu", "Dmitry Khovratovich", "Simon Josefsson"]
+    venue: "IETF RFC 9106"
+    year: 2021
+    url: "https://datatracker.ietf.org/doc/html/rfc9106"
+  - title: "Argon2: New Generation of Memory-Hard Functions for Password Hashing and Other Applications"
+    authors: ["Alex Biryukov", "Daniel Dinu", "Dmitry Khovratovich"]
+    venue: "IEEE EuroS&P 2016"
+    year: 2016
+    doi: "10.1109/EuroSP.2016.31"
+  - title: "RFC 7693: The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)"
+    authors: ["Markku-Juhani O. Saarinen", "Jean-Philippe Aumasson"]
+    venue: "IETF RFC 7693"
+    year: 2015
+    url: "https://datatracker.ietf.org/doc/html/rfc7693"
+  - title: "RustCrypto password-hashes (argon2 crate)"
+    authors: ["RustCrypto Developers"]
+    url: "https://github.com/RustCrypto/password-hashes"
+
+related_formalizations:
+  - name: "passive-quantum-memory (Palomar Formalization Convention)"
+    repository: "https://github.com/pmhayden/passive-quantum-memory"
+    arxiv: "2611.21749"
+    relationship: "other"
+  - name: "ConstellationCore v3.0.0"
+    repository: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+
+automation:
+  verification_command: "python -B scripts/verify_all.py --strict"
+  lean_pos_files: 29
+  lean_neg_files: 6
+  golden_vectors: 160
+  cve_reintro_cases: 4
+  axiom_ceiling: ["propext"]
+
+status:
+  sorry_count: 0
+  theorem_count: 79
+  zero_axiom_count: 46
+  propext_only_count: 33
+  challenge_theorem_count: 79
+  main_results:
+    - declaration: "Argon2CodeCert.Proofs.rfc9106_params_segment_spec_sound"
+      file: "lean/Argon2CodeCert/Proofs/ParamsSegmentProofs.lean"
+      axioms: ["propext"]
+      description: "RFC 9106 parameter floors (m >= 8*p, t >= 1, p >= 1, tag >= 4) and segment/lane/m' alignment."
+    - declaration: "Argon2CodeCert.Proofs.h0_and_hprime_binding_spec_sound"
+      file: "lean/Argon2CodeCert/Proofs/H0AndHPrimeProofs.lean"
+      axioms: ["propext"]
+      description: "H_0 length-prefixed serialization injectivity and H' <= 64 B vs > 64 B exact output length T."
+    - declaration: "Argon2CodeCert.Proofs.argon2id_side_channel_split_spec_sound"
+      file: "lean/Argon2CodeCert/Proofs/AddressingModeProofs.lean"
+      axioms: []
+      description: "Argon2id Pass-0 (pass == 0 && slice < 2) data-independent side-channel addressing split."
+    - declaration: "Argon2CodeCert.Proofs.argon2id_pass0_trace_safe"
+      file: "lean/Argon2CodeCert/Proofs/AddressingModeProofs.lean"
+      axioms: []
+      description: "TransSys reachability preservation of Pass-0 data-independent addressing."
+    - declaration: "Argon2CodeCert.Proofs.ref_block_window_no_overwrite_spec_sound"
+      file: "lean/Argon2CodeCert/Proofs/RefBlockIndexProofs.lean"
+      axioms: ["propext"]
+      description: "Quadratic (J_1, J_2) RFC 9106 §3.4.2 reference-block mapping in [0, |W|) with zero self-overwrite and parallel slice isolation."
+    - declaration: "Argon2CodeCert.Proofs.argon2_end_to_end_security_sound"
+      file: "lean/Argon2CodeCert/Proofs/CompositionalProofs.lean"
+      axioms: ["propext"]
+      description: "Compositional end-to-end crown binding all four RFC 9106 Argon2 security pillars."
+    - declaration: "Argon2CodeCert.Proofs.argon2_nonvacuity_full_spec_inhabited"
+      file: "lean/Argon2CodeCert/Proofs/CompositionalProofs.lean"
+      axioms: ["propext"]
+      description: "Full-spec ESC-05 non-vacuity inhabitant simultaneously instantiating every Tier-1 predicate."
+    - declaration: "Argon2CodeCert.BugInjection.all_bug_slots_pass"
+      file: "lean/Argon2CodeCert/BugInjection/All.lean"
+      axioms: []
+      description: "All 4 dynamically computed BugInjection mutant slots (M01..M04) pass via ConstellationCore.BugCert.allSlotsPass."

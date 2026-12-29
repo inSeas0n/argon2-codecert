@@ -1,0 +1,16 @@
+diff --git a/argon2/src/lib.rs b/argon2/src/lib.rs
+index 88b51c8..35608f9 100644
+--- a/argon2/src/lib.rs
++++ b/argon2/src/lib.rs
+@@ -392,10 +392,7 @@ impl<'key> Argon2<'key> {
+         // Run passes on blocks
+         for pass in 0..iterations {
+             memory_blocks.for_each_segment(lanes, |mut memory_view, slice, lane| {
+-                let data_independent_addressing = self.algorithm == Algorithm::Argon2i
+-                    || (self.algorithm == Algorithm::Argon2id
+-                        && pass == 0
+-                        && slice < SYNC_POINTS / 2);
++                let data_independent_addressing = self.algorithm == Algorithm::Argon2i;
+ 
+                 let mut address_block = Block::default();
+                 let mut input_block = Block::default();

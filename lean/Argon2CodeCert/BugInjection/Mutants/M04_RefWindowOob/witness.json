@@ -1,0 +1,14 @@
+{
+  "schema_version": "bug-witness-v1",
+  "bug_id": "M04",
+  "kind": "Mutants",
+  "slug": "M04_RefWindowOob",
+  "title": "Quadratic Reference-Block Mapping Out-of-Window Corruption Mutant",
+  "upstream_file": "argon2/src/lib.rs",
+  "expected_witness_token": "WITNESS_M04_REF_WINDOW_MAPPING_VIOLATED",
+  "rust_test": "witness_m04_ref_block_window_mapping",
+  "patch_file": "mutants/m04_index_alpha_oob_or_wrong_window.diff",
+  "patch_sha256": "25e351894d903d1b53b343116da00bac128242a71fa9be5094e898be36d859c1",
+  "lean_disproof_theorem": "Argon2CodeCert.BugInjection.M04_RefWindowOob.disproof_buggy_violates_spec",
+  "lean_nonvacuity_theorem": "Argon2CodeCert.BugInjection.M04_RefWindowOob.nonvacuity_clean_ne_buggy"
+}

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use Argon2CodeCert in research or formal verification benchmarks, please cite this software."
+title: "Argon2CodeCert: Pure-Init Lean 4.37.0 Formal Verification and Live Safe-Rust Parity for RustCrypto argon2 (RFC 9106)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - formal-verification
+  - lean4
+  - argon2
+  - rfc9106
+  - rust
+  - password-hashing
+  - memory-hard-kdf
+  - blake2b
+abstract: >-
+  Pure-Init Lean 4.37.0 formal verification campaign (79 audited public theorems:
+  46 zero-axiom [], 33 [propext], 0 Classical.choice, 0 Quot.sound, 0 sorryAx;
+  79 Palomar Challenge flagship theorems), live #![forbid(unsafe_code)] Rust
+  160/160 differential parity suite (r = 1.000), and 4/4 isolated
+  TemporaryDirectory mutant reintroduction witnesses for RustCrypto argon2
+  v0.6.0 (b26f94fc).

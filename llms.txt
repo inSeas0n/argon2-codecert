@@ -1,0 +1,26 @@
+# Argon2CodeCert
+
+> Pure-Init Lean 4.37.0 formal verification, live `#![forbid(unsafe_code)]` Rust differential parity (`160/160`), and isolated `TemporaryDirectory()` mutant reintroduction (`4/4`) for RustCrypto `argon2` (`v0.6.0`, `b26f94fc39afe15839caef7d5dd1a505f2d10a4a`, RFC 9106).
+
+## Core Metrics
+- **Lean Toolchain**: `leanprover/lean4:v4.37.0` (Pure-Init, `0` Mathlib, `0 sorryAx`, `0 Classical.choice`, `0 Quot.sound`)
+- **Public Theorems**: `79` (`46` zero-axiom `[]`, `33` `[propext]`) | **Palomar `Challenge.lean`**: `79` flagship theorems (1:1 examples + `#guard_msgs`)
+- **Negative Controls**: `6/6` lowercase `lean/neg/neg_01..06_*.lean` semantic kernel refutations
+- **Dual-TCB (Anti-Goodhart)**: Tier-1 `85` LOC = `1.59%` ex-vendor (`5,347` project-owned LOC; transitive closure `85` LOC = `1.59%`) | Full-repo `27,847` LOC (`22,500` vendored `ConstellationCoreSingle.lean` `v3.0.0`)
+- **Live Parity**: `160/160` balanced vectors (`80` accept, `80` reject; `agreement_rate = 1.0`, `pearson_r = 1.0`)
+- **BugInjection & `cve-reintro`**: `4/4 PASS_BUG_CAUGHT` (`M01..M04`; `live_repo_unchanged = true`)
+- **Live Upstream Audit**: `8/8` RFC 9106 guards intact (`0` unpatched defects; `auto_embargo_latched = false`)
+
+## Key Files
+- `lean/Argon2CodeCert/Spec/SecuritySpec.lean`: Tier-1 normative security predicates (`85` LOC)
+- `lean/Argon2CodeCert/Spec/{ParamsSegment,H0AndHPrime,AddressingMode,RefBlockIndex,VectorSchema}.lean`: Tier-2 models (`1,131` LOC)
+- `lean/Argon2CodeCert/Proofs/*.lean`: Constructive proofs (`0` local definitions)
+- `lean/Argon2CodeCert/BugInjection/Mutants/M01..M04*` + `mutants/m01..m04.diff`: `4` witnesses, non-vacuity proofs, disproofs, and verified `.diff`s
+- `rust_harness/tests/{golden_vectors_parity,bug_injection_witnesses}.rs`: Live safe-Rust verification suite
+- `docs/REPORT.md`, `docs/TRUSTED_BASE.md`, `SECURITY.md`, `formalization.yaml`, `comparator.json`
+
+## Quick Verification
+```bash
+python -B scripts/verify_all.py --strict
+pytest tests/ -v -p no:cacheprovider
+```

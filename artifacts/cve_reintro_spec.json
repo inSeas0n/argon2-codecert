@@ -1,0 +1,128 @@
+{
+  "schema_version": "cve-reintro-spec-v1",
+  "project": "Argon2CodeCert",
+  "upstream_target": "RustCrypto/password-hashes@b26f94fc39afe15839caef7d5dd1a505f2d10a4a",
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    "target",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv"
+  ],
+  "cases": [
+    {
+      "id": "M01",
+      "kind": "Mutants",
+      "slug": "M01_ParamsFloorBypass",
+      "title": "RFC 9106 Parameter Floor Bypass (m < 8*p or t == 0)",
+      "patch": "mutants/m01_params_allow_m_lt_8p_or_zero_t.diff",
+      "patch_sha256": "1ff38abd4b26e7ad4378a6ef562561c1be187494f44a319929de51d269da5986",
+      "patch_cwd": "third_party/password-hashes",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M01",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M01_PARAMS_FLOOR_BYPASSED",
+        "--test",
+        "witness_m01_params_floor_bypass"
+      ],
+      "expected_witness_token": "WITNESS_M01_PARAMS_FLOOR_BYPASSED",
+      "expected_tokens": [
+        "WITNESS_M01_PARAMS_FLOOR_BYPASSED"
+      ],
+      "rust_test": "witness_m01_params_floor_bypass",
+      "lean_disproof": "Argon2CodeCert.BugInjection.M01_ParamsFloorBypass.disproof_buggy_violates_spec"
+    },
+    {
+      "id": "M02",
+      "kind": "Mutants",
+      "slug": "M02_Argon2idPass0Bypass",
+      "title": "Argon2id Pass-0 Data-Independent Addressing Side-Channel Bypass",
+      "patch": "mutants/m02_argon2id_skip_pass0_data_independent.diff",
+      "patch_sha256": "7c651a513ee51f29211ecf9344a176c2ab904c91152bd999b9463469393cfa2f",
+      "patch_cwd": "third_party/password-hashes",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M02",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M02_ARGON2ID_PASS0_SIDECHANNEL_EXPOSED",
+        "--test",
+        "witness_m02_argon2id_pass0_data_independent"
+      ],
+      "expected_witness_token": "WITNESS_M02_ARGON2ID_PASS0_SIDECHANNEL_EXPOSED",
+      "expected_tokens": [
+        "WITNESS_M02_ARGON2ID_PASS0_SIDECHANNEL_EXPOSED"
+      ],
+      "rust_test": "witness_m02_argon2id_pass0_data_independent",
+      "lean_disproof": "Argon2CodeCert.BugInjection.M02_Argon2idPass0Bypass.disproof_buggy_violates_spec"
+    },
+    {
+      "id": "M03",
+      "kind": "Mutants",
+      "slug": "M03_H0LenPrefixDrop",
+      "title": "H_0 Length-Prefix Drop Domain Collision Mutant",
+      "patch": "mutants/m03_h0_drop_salt_len_prefix.diff",
+      "patch_sha256": "cb70d6008ae6ce39e4090c4a49b92bd0dc841542944baf55271a8769f95088ec",
+      "patch_cwd": "third_party/password-hashes",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M03",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M03_H0_DOMAIN_COLLISION",
+        "--test",
+        "witness_m03_h0_len_prefix_collision"
+      ],
+      "expected_witness_token": "WITNESS_M03_H0_DOMAIN_COLLISION",
+      "expected_tokens": [
+        "WITNESS_M03_H0_DOMAIN_COLLISION"
+      ],
+      "rust_test": "witness_m03_h0_len_prefix_collision",
+      "lean_disproof": "Argon2CodeCert.BugInjection.M03_H0LenPrefixDrop.disproof_buggy_violates_spec"
+    },
+    {
+      "id": "M04",
+      "kind": "Mutants",
+      "slug": "M04_RefWindowOob",
+      "title": "Quadratic Reference-Block Mapping Out-of-Window Corruption Mutant",
+      "patch": "mutants/m04_index_alpha_oob_or_wrong_window.diff",
+      "patch_sha256": "25e351894d903d1b53b343116da00bac128242a71fa9be5094e898be36d859c1",
+      "patch_cwd": "third_party/password-hashes",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M04",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M04_REF_WINDOW_MAPPING_VIOLATED",
+        "--test",
+        "witness_m04_ref_block_window_mapping"
+      ],
+      "expected_witness_token": "WITNESS_M04_REF_WINDOW_MAPPING_VIOLATED",
+      "expected_tokens": [
+        "WITNESS_M04_REF_WINDOW_MAPPING_VIOLATED"
+      ],
+      "rust_test": "witness_m04_ref_block_window_mapping",
+      "lean_disproof": "Argon2CodeCert.BugInjection.M04_RefWindowOob.disproof_buggy_violates_spec"
+    }
+  ]
+}
