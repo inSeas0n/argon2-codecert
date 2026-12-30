@@ -8,24 +8,24 @@ Computed post-freeze by `python -B scripts/trust_audit.py boundary --write artif
 
 | Stratum | Scope | Code LOC | Share of Project-Owned | Human-Audit Status |
 | :--- | :--- | ---: | ---: | :--- |
-| **Stratum 1** | Tier-1 Normative Security Spec (`lean/Argon2CodeCert/Spec/SecuritySpec.lean`) | `85` | **`1.59%`** (`1.5852%`) | **Human-Audited Spec (`<= 5.0%` Gate PASS)** |
-| **Stratum 2** | Tier-2 Executable Formal Models (`Spec/{ParamsSegment,H0AndHPrime,AddressingMode,RefBlockIndex,VectorSchema}.lean`) | `1,135` | `21.17%` | Machine-Checked + Live 160/160 Rust Parity |
-| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,674` | `31.22%` | Kernel-Checked (`46 []`, `33 [propext]`, `0` Choice/Quot) |
-| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Auditors/Tests) | `2,468` | `46.03%` | `#![forbid(unsafe_code)]` + AST-Scanned (`0` unsafe, `0` ESC-02) |
-| **Total (4-Strata)** | **Project-Owned Codebase (Ex-Vendor)** | **`5,362`** | **`100.00%`** | **`strata_4_sum_matches = true`** |
+| **Stratum 1** | Tier-1 Normative Security Spec (`lean/Argon2CodeCert/Spec/SecuritySpec.lean`) | `85` | **`1.58%`** (`1.5788%`) | **Human-Audited Spec (`<= 5.0%` Gate PASS)** |
+| **Stratum 2** | Tier-2 Executable Formal Models (`Spec/{ParamsSegment,H0AndHPrime,AddressingMode,RefBlockIndex,VectorSchema}.lean`) | `1,135` | `21.08%` | Machine-Checked + Live 160/160 Rust Parity |
+| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,674` | `31.09%` | Kernel-Checked (`46 []`, `33 [propext]`, `0` Choice/Quot) |
+| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Auditors/Tests) | `2,490` | `46.25%` | `#![forbid(unsafe_code)]` + AST-Scanned (`0` unsafe, `0` ESC-02) |
+| **Total (4-Strata)** | **Project-Owned Codebase (Ex-Vendor)** | **`5,384`** | **`100.00%`** | **`strata_4_sum_matches = true`** |
 
-- **Dynamic BFS Tier-1 Transitive Import Closure (Ex-Vendor)**: `lean/Argon2CodeCert/Spec/SecuritySpec.lean` imports **only** `Vendor.ConstellationCoreSingle` (zero project-owned Tier-2 imports). Consequently, `tier1_transitive_closure_loc = 85` LOC (`1.59% <= 5.0%`), verified by hard-negative `reject_tier1_transitive_import_closure_breach` in `scripts/trust_audit.py self-test`.
+- **Dynamic BFS Tier-1 Transitive Import Closure (Ex-Vendor)**: `lean/Argon2CodeCert/Spec/SecuritySpec.lean` imports **only** `Vendor.ConstellationCoreSingle` (zero project-owned Tier-2 imports). Consequently, `tier1_transitive_closure_loc = 85` LOC (`1.58% <= 5.0%`), verified by hard-negative `reject_tier1_transitive_import_closure_breach` in `scripts/trust_audit.py self-test`.
 - **Anti-Goodhart Vendor Exclusion Proof**: `scripts/trust_audit.py self-test` locks `anti_goodhart_vendor_excluded` (`14/14` hard-negative scanner tests passing), proving a `5,000`-LOC vendored library cannot mask a `> 5.0%` project-owned Tier-1 breach.
 
 ## 2. Transparent 5-Strata Full-Repository Breakdown
 
 | Stratum | Scope | Code LOC | Share of Full Repo |
 | :--- | :--- | ---: | ---: |
-| **Strata 1–4** | Project-Owned Codebase (Tier-1 + Tier-2 + Proofs + Safe Host) | `5,362` | `19.24%` |
-| **Stratum 5** | Vendored `lean/Vendor/ConstellationCoreSingle.lean` (`v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`, SHA-256 pinned) | `22,500` | `80.76%` |
-| **Total (5-Strata)** | **Full Repository (`strata_5_sum_matches = true`)** | **`27,862`** | **`100.00%`** |
+| **Strata 1–4** | Project-Owned Codebase (Tier-1 + Tier-2 + Proofs + Safe Host) | `5,384` | `19.31%` |
+| **Stratum 5** | Vendored `lean/Vendor/ConstellationCoreSingle.lean` (`v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`, SHA-256 pinned) | `22,500` | `80.69%` |
+| **Total (5-Strata)** | **Full Repository (`strata_5_sum_matches = true`)** | **`27,884`** | **`100.00%`** |
 
-Full-repo Tier-1 share is `85 / 27,862 = 0.31%` (`0.3051%`, reported solely for transparency; the `<= 5.0%` gate is enforced strictly ex-vendor).
+Full-repo Tier-1 share is `85 / 27,884 = 0.30%` (`0.3048%`, reported solely for transparency; the `<= 5.0%` gate is enforced strictly ex-vendor).
 
 ## 3. Exact Per-File Tier-1 & Tier-2 LOC Table
 

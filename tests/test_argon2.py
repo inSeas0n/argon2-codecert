@@ -22,12 +22,14 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import pin_upstream  # noqa: E402
 from audit_live_argon2 import run_live_audit  # noqa: E402
 from trust_audit import (  # noqa: E402
     audit_boundary,
@@ -266,3 +268,34 @@ def test_zero_workstation_leaks_and_zero_cr_bytes() -> None:
             assert WORKSTATION_PATH_RE.search(txt) is None, f"Workstation path leak in {p.relative_to(REPO_ROOT)}"
             for slug in CODECERT_SLUG_RE.findall(txt):
                 assert slug in ALLOWED_PUBLIC_CODECERT_SLUGS, f"Unexpected slug {slug} in {p.relative_to(REPO_ROOT)}"
+
+
+def test_pin_upstream_ssl_backend_platform_guard() -> None:
+    linux_cmd = pin_upstream.build_clone_cmd(Path("/tmp/argon2-upstream"), platform="linux")
+    assert "http.sslBackend=openssl" not in linux_cmd
+    assert "-c" not in linux_cmd
+
+    win_cmd = pin_upstream.build_clone_cmd(Path("third_party/password-hashes"), platform="win32")
+    assert "http.sslBackend=openssl" in win_cmd
+
+    with tempfile.TemporaryDirectory(prefix="argon2_pin_guard_") as td:
+        fake_dir = Path(td) / "password-hashes"
+        calls: list[list[str]] = []
+
+        def fake_run(cmd: list[str], **_kwargs: object) -> None:
+            calls.append(list(cmd))
+
+        with (
+            patch.object(pin_upstream, "UPSTREAM_DIR", fake_dir),
+            patch.object(pin_upstream.sys, "platform", "linux"),
+            patch.object(pin_upstream.subprocess, "run", side_effect=fake_run),
+            patch.object(
+                pin_upstream.subprocess,
+                "check_output",
+                return_value="b26f94fc39afe15839caef7d5dd1a505f2d10a4a\n",
+            ),
+        ):
+            sha = pin_upstream.ensure_clone("b26f94fc39afe15839caef7d5dd1a505f2d10a4a")
+            assert sha == "b26f94fc39afe15839caef7d5dd1a505f2d10a4a"
+            assert len(calls) == 1
+            assert all("sslBackend" not in tok for tok in calls[0])

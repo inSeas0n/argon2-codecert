@@ -34,28 +34,25 @@ def lf_sha256(path: Path) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def build_clone_cmd(upstream_dir: Path | None = None, platform: str | None = None) -> list[str]:
+    target = UPSTREAM_DIR if upstream_dir is None else upstream_dir
+    plat = sys.platform if platform is None else platform
+    cmd = ["git"]
+    if plat == "win32":
+        cmd.extend(["-c", "http.sslBackend=openssl"])
+    cmd.extend(["clone", "--depth", "1", "--branch", "master", UPSTREAM_URL, str(target)])
+    return cmd
+
+
 def ensure_clone(commit: str | None = None) -> str:
     if not UPSTREAM_DIR.exists():
         UPSTREAM_DIR.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            [
-                "git",
-                "-c",
-                "http.sslBackend=openssl",
-                "clone",
-                "--depth",
-                "1",
-                "--branch",
-                "master",
-                UPSTREAM_URL,
-                str(UPSTREAM_DIR),
-            ],
-            check=True,
-        )
-        subprocess.run(
-            ["git", "-C", str(UPSTREAM_DIR), "config", "http.sslBackend", "openssl"],
-            check=True,
-        )
+        subprocess.run(build_clone_cmd(), check=True)
+        if sys.platform == "win32":
+            subprocess.run(
+                ["git", "-C", str(UPSTREAM_DIR), "config", "http.sslBackend", "openssl"],
+                check=True,
+            )
     if commit:
         head = subprocess.check_output(
             ["git", "-C", str(UPSTREAM_DIR), "rev-parse", "HEAD"], text=True

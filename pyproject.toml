@@ -1,6 +1,6 @@
 [project]
 name = "argon2-codecert"
-version = "1.0.0"
+version = "1.0.1"
 description = "Pure-Init Lean 4.37.0 formal verification, live Rust parity, and bug-injection suite for RustCrypto argon2 (RFC 9106)."
 requires-python = ">=3.11"
 

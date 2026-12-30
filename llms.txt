@@ -1,12 +1,13 @@
 # Argon2CodeCert
 
 > Pure-Init Lean 4.37.0 formal verification, live `#![forbid(unsafe_code)]` Rust differential parity (`160/160`), and isolated `TemporaryDirectory()` mutant reintroduction (`4/4`) for RustCrypto `argon2` (`v0.6.0`, `b26f94fc39afe15839caef7d5dd1a505f2d10a4a`, RFC 9106).
+> DOI (`v1.0.0`): https://doi.org/10.5281/zenodo.25783480 | Concept: https://doi.org/10.5281/zenodo.25783479
 
 ## Core Metrics
 - **Lean Toolchain**: `leanprover/lean4:v4.37.0` (Pure-Init, `0` Mathlib, `0 sorryAx`, `0 Classical.choice`, `0 Quot.sound`)
 - **Public Theorems**: `79` (`46` zero-axiom `[]`, `33` `[propext]`) | **Palomar `Challenge.lean`**: `79` flagship theorems (1:1 examples + `#guard_msgs`)
 - **Negative Controls**: `6/6` lowercase `lean/neg/neg_01..06_*.lean` semantic kernel refutations
-- **Dual-TCB (Anti-Goodhart)**: Tier-1 `85` LOC = `1.59%` ex-vendor (`5,362` project-owned LOC; transitive closure `85` LOC = `1.59%`) | Full-repo `27,862` LOC (`22,500` vendored `ConstellationCoreSingle.lean` `v3.0.0`)
+- **Dual-TCB (Anti-Goodhart)**: Tier-1 `85` LOC = `1.58%` ex-vendor (`5,384` project-owned LOC; transitive closure `85` LOC = `1.58%`) | Full-repo `27,884` LOC (`22,500` vendored `ConstellationCoreSingle.lean` `v3.0.0`)
 - **Live Parity**: `160/160` balanced vectors (`80` accept, `80` reject; `agreement_rate = 1.0`, `pearson_r = 1.0`)
 - **BugInjection & `cve-reintro`**: `4/4 PASS_BUG_CAUGHT` (`M01..M04`; `live_repo_unchanged = true`)
 - **Live Upstream Audit**: `8/8` RFC 9106 guards intact (`0` unpatched defects; `auto_embargo_latched = false`)

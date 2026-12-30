@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use Argon2CodeCert in research or formal verification benchmarks, please cite this software."
 title: "Argon2CodeCert: Pure-Init Lean 4.37.0 Formal Verification and Live Safe-Rust Parity for RustCrypto argon2 (RFC 9106)"
 type: software
-version: "1.0.0"
-date-released: "2026-12-29"
-doi: "10.5281/zenodo.25783480"
+version: "1.0.1"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25783479"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25783480"

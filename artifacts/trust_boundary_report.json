@@ -9,13 +9,13 @@
   "tier1_transitive_closure_loc": 85,
   "tier2_model_loc": 1135,
   "disjoint_proof_lean_loc": 1674,
-  "safe_host_loc": 2468,
-  "project_owned_loc": 5362,
+  "safe_host_loc": 2490,
+  "project_owned_loc": 5384,
   "vendored_canon_loc": 22500,
-  "full_repo_loc": 27862,
-  "tier1_ratio_ex_vendor_pct": 1.5852,
-  "tier1_closure_ratio_ex_vendor_pct": 1.5852,
-  "tier1_ratio_full_repo_pct": 0.3051,
+  "full_repo_loc": 27884,
+  "tier1_ratio_ex_vendor_pct": 1.5788,
+  "tier1_closure_ratio_ex_vendor_pct": 1.5788,
+  "tier1_ratio_full_repo_pct": 0.3048,
   "strata_4_sum_matches": true,
   "strata_5_sum_matches": true,
   "lean_holes_total": 0,
@@ -321,7 +321,7 @@
     },
     "scripts/pin_upstream.py": {
       "stratum": "stratum4_safe_host",
-      "loc": 164,
+      "loc": 159,
       "violations": [],
       "ok": true
     },
@@ -345,7 +345,7 @@
     },
     "tests/test_argon2.py": {
       "stratum": "stratum4_safe_host",
-      "loc": 231,
+      "loc": 258,
       "violations": [],
       "ok": true
     },
