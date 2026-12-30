@@ -4,8 +4,11 @@ title: "Argon2CodeCert: Pure-Init Lean 4.37.0 Formal Verification and Live Safe-
 type: software
 version: "1.0.1"
 date-released: "2026-12-30"
-doi: "10.5281/zenodo.25783479"
+doi: "10.5281/zenodo.25784076"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25784076"
+    description: "Zenodo archival DOI for v1.0.1 release"
   - type: doi
     value: "10.5281/zenodo.25783480"
     description: "Zenodo archival DOI for v1.0.0"
